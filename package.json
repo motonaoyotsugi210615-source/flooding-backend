@@ -7,6 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "dev:neon": "neon-env run -- node --watch server.js",
+    "migrate:neon": "neon-env run -- npm run migrate",
     "migrate": "node -e \"import('./db.js').then(async ({ createPool, migrate }) => { const p = createPool(); await migrate(p); await p.end(); console.log('Schema up to date') })\""
   },
   "engines": {

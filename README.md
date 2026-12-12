@@ -12,6 +12,17 @@ Requires Node.js 20 or newer.
 2. `npm install`
 3. `npm run dev`
 
+### With the Neon CLI
+
+This repo includes a `neon.ts` policy. If the project is linked on your machine (there's a `.neon` folder, created by `neon init` / `neon link`, and you're logged in to the Neon CLI or have `NEON_API_KEY` set), you can skip setting `DATABASE_URL` by hand:
+
+```bash
+npm run dev:neon       # fetches DATABASE_URL for the linked branch, then starts the dev server
+npm run migrate:neon   # creates the tables on that branch
+```
+
+`neon.ts` turns on `auth: true` (Neon Auth). This API has its own accounts and sessions, so it doesn't use Neon Auth. You can leave the setting on or remove it.
+
 The schema is created automatically at startup (`CREATE TABLE IF NOT EXISTS`). You can also run it on its own with `npm run migrate`. TLS is used for every host except `localhost`; override with `DATABASE_SSL=true|false`.
 
 ## Deploy
