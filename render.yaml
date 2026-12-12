@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mizualert-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATABASE_URL
+        sync: false # paste your Neon connection string in the Render dashboard
+      - key: FRONTEND_ORIGIN
+        sync: false # e.g. https://your-frontend.example.com
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: SESSION_DAYS
+        value: "7"

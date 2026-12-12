@@ -1,0 +1,20 @@
+{
+  "name": "mizualert-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API backend for MizuAlert (flooding-frontend): accounts, sessions and per-account app data on Postgres",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate": "node -e \"import('./db.js').then(async ({ createPool, migrate }) => { const p = createPool(); await migrate(p); await p.end(); console.log('Schema up to date') })\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}
