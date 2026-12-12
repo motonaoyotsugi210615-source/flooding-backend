@@ -13,6 +13,8 @@
     "node": ">=20"
   },
   "dependencies": {
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23",
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
     "pg": "^8.16.3"
