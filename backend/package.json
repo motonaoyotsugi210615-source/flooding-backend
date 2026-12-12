@@ -1,0 +1,19 @@
+{
+  "name": "mizualert-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portable API backend for MizuAlert authentication",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0"
+  }
+}
